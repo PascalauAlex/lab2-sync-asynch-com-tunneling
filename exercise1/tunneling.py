@@ -31,4 +31,10 @@ if __name__ == "__main__":
     print("\nAddress :",address)
 
 
-    while True: time.sleep(10)
+    while True:
+        try:
+            time.sleep(10)
+        except KeyboardInterrupt:
+
+            raise KeyboardInterrupt("Tunnel stopped")
+
