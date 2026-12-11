@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+service LiveAlertService {
+  rpc MonitorTemperatures(stream TemperatureReading) returns (stream TemperatureAlert);
+}
+
+message TemperatureReading{
+   double temperature_celsius = 1;
+}
+
+message TemperatureAlert{
+   string alert_message = 1;
+}
