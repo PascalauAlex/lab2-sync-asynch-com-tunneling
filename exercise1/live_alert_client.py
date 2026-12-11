@@ -1,4 +1,7 @@
+import datetime
 import time
+from datetime import date
+
 import grpc
 import random
 
@@ -14,7 +17,6 @@ def generate_temperatures():
     for i in range(30):
         temperature = float(round(random.uniform(18.0, 30.0), 2))
         print(f"[{i+1}]Generated temperature :{temperature}")
-        time.sleep(5)
         yield streaming_pb2.TemperatureReading(temperature_celsius=temperature)
 
 
@@ -27,7 +29,8 @@ def read_ngrok_address():
 
 def fetch_alerts(response):
     for res in response:
-        print("[Alert]", res)
+        elapsed = time.monotonic()
+        print(f"[{datetime.datetime.now(tz=datetime.UTC)}][Alert] {res.alert_message}")
 
 def fetch_with_backoff(response,max_reties = 4, base_delay = 5):
     for attempt in range(max_reties):
@@ -54,8 +57,10 @@ if __name__ == "__main__":
         stub = streaming_pb2_grpc.LiveAlertServiceStub(channel)
         result = stub.MonitorTemperatures(generate_temperatures(),timeout=10)
         # Exponential backoff
+
         # TODO: Fix raise error
         fetch_with_backoff(response=result)
+
 
 
 

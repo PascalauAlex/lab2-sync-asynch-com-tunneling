@@ -9,13 +9,16 @@ class LiveAlertService(streaming_pb2_grpc.LiveAlertServiceServicer):
         print("="*60)
         print("READING BATCHES")
         request_no = 0
+        alert_no = 0
         for idx , temp in enumerate(request_iterator):
             request_no += 1
             recorded_temperature = temp.temperature_celsius
             print(f"Reading: {idx + 1} : {recorded_temperature} ")
             if recorded_temperature > 28:
+                alert_no += 1
                 yield streaming_pb2.TemperatureAlert(alert_message=f"Temperature {recorded_temperature} is above 28!")
         print(f"Readings count: {request_no}")
+        print(f"Alerts emitted: {alert_no}")
 
 
 if __name__ == "__main__":
